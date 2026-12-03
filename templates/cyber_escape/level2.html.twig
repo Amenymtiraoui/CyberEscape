@@ -1,0 +1,195 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cyber Escape | Level 02{% endblock %}
+
+{% block body %}
+
+<div class="cyber-container">
+
+    <nav class="navbar">
+        <div class="logo">CYBER<span>ESCAPE</span></div>
+        <div class="nav-status">SYSTEM STATUS: <span>ONLINE</span></div>
+    </nav>
+
+    <main class="challenge">
+
+        <div class="mission-label">CLASSIFIED MISSION // 002</div>
+
+        <h1>THE BROKEN <span>LOGIN</span></h1>
+
+        <p class="subtitle">
+            The museum administrator portal has been compromised.
+            Investigate the authentication system and discover
+            how an attacker could bypass the login mechanism.
+        </p>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <span>● ● ●</span>
+                <span>security_report.txt</span>
+            </div>
+
+            <div class="terminal-content">
+                <p>> SYSTEM: ADMIN PORTAL DETECTED</p>
+                <p>> VULNERABILITY: SQL INJECTION</p>
+                <p>> TARGET: MUSEUM DATABASE</p>
+                <p>> OBJECTIVE: BYPASS AUTHENTICATION</p>
+            </div>
+        </div>
+
+        <div class="login-panel">
+
+            <h2>MUSEUM ADMIN PORTAL</h2>
+
+            <p class="login-subtitle">AUTHENTICATION REQUIRED</p>
+
+            {% if not login_success %}
+
+                <form method="POST"
+                      action="{{ path('app_cyber_escape_level2') }}"
+                      class="login-form"
+                      data-turbo="false">
+
+                    <label for="username">USERNAME</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter username..."
+                           autocomplete="off"
+                           required>
+
+                    <label for="password">PASSWORD</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter password..."
+                           required>
+
+                    <input type="hidden" name="_token" value="{{ csrf_token('level2_login') }}">
+                    <input type="hidden" name="action" value="login">
+
+                    <button type="submit">TEST LOGIN →</button>
+
+                </form>
+
+            {% endif %}
+
+            {% if login_error %}
+                <div class="error-message">
+                    <h3>ACCESS DENIED ✗</h3>
+                    <p>{{ login_error }}</p>
+                </div>
+            {% endif %}
+
+            {% if login_success %}
+                <div class="success-message">
+                    <h3>ACCESS GRANTED ✓</h3>
+                    <p>Authentication bypass detected!</p>
+                    <p>SQL Injection vulnerability discovered.</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="investigation">
+
+            <div class="mission-label">INVESTIGATION FILE</div>
+
+            <h2>YOUR OBJECTIVE</h2>
+
+            <p>
+                Investigate how unsafe handling of user input
+                can change the logic of an authentication query.
+            </p>
+
+            <div class="hint">
+                <strong>HINT 01:</strong>
+                SQL Injection occurs when user input is incorrectly
+                included in a database query.
+            </div>
+
+            <div class="hint">
+                <strong>HINT 02:</strong>
+                Think about how SQL conditions can be manipulated
+                to make an authentication condition always true.
+            </div>
+
+            {% if login_success %}
+
+                <div class="flag-panel">
+
+                    <h2>MISSION FLAG</h2>
+
+                    <p>CYBER{SQLI_ACCESS_GRANTED}</p>
+
+                    <form method="POST"
+                          action="{{ path('app_cyber_escape_level2') }}"
+                          data-turbo="false">
+
+                        <input type="hidden" name="_token" value="{{ csrf_token('level2_flag') }}">
+                        <input type="hidden" name="action" value="validate_flag">
+
+                        <label for="flag">SUBMIT YOUR FLAG</label>
+                        <input type="text"
+                               id="flag"
+                               name="flag"
+                               placeholder="CYBER{...}"
+                               required>
+
+                        <button type="submit">VALIDATE FLAG →</button>
+
+                    </form>
+
+                    {% if flag_error %}
+                        <div class="error-message">{{ flag_error }}</div>
+                    {% endif %}
+
+                    {% if level2_completed %}
+                        <div class="success-message">
+                            <h3>LEVEL 02 COMPLETED ✓</h3>
+                            <p>Web Security challenge completed!</p>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+<style>
+.cyber-container { background: #080d12; color: #e5edf5; min-height: 100vh; font-family: Arial, sans-serif; padding-bottom: 60px; }
+.navbar { display: flex; justify-content: space-between; padding: 25px 8%; border-bottom: 1px solid #1c3435; }
+.logo { font-size: 22px; font-weight: bold; }
+.logo span, h1 span, .nav-status span { color: #00e5a0; }
+.challenge { max-width: 850px; margin: 60px auto; padding: 30px; }
+.mission-label { color: #00e5a0; letter-spacing: 3px; font-size: 12px; margin-bottom: 20px; }
+h1 { font-size: clamp(35px, 6vw, 55px); }
+.subtitle { color: #a4b1bd; line-height: 1.8; }
+.terminal, .login-panel, .investigation { background: #0d151c; border: 1px solid #245044; border-radius: 8px; margin-top: 30px; padding: 25px; }
+.terminal { background: #050a0d; }
+.terminal-header { display: flex; justify-content: space-between; color: #00e5a0; border-bottom: 1px solid #245044; padding-bottom: 12px; font-size: 12px; }
+.terminal-content { color: #00e5a0; font-family: monospace; line-height: 1.8; font-size: 13px; }
+.login-panel h2, .investigation h2 { color: #00e5a0; letter-spacing: 2px; }
+.login-subtitle { color: #75838d; font-size: 12px; margin-bottom: 25px; }
+.login-form, .flag-panel form { display: flex; flex-direction: column; gap: 14px; }
+.login-form label, .flag-panel label { color: #00e5a0; font-size: 12px; }
+.login-form input, .flag-panel input { padding: 15px; background: #080d12; color: white; border: 1px solid #245044; outline: none; }
+.login-form input:focus, .flag-panel input:focus { border-color: #00e5a0; }
+button { background: #00e5a0; color: #06100d; border: none; padding: 15px; font-weight: bold; cursor: pointer; }
+button:hover { background: #00bd85; }
+.investigation p { color: #a4b1bd; line-height: 1.7; }
+.hint { background: #14201e; padding: 15px; margin-top: 15px; color: #a4b1bd; font-size: 13px; line-height: 1.7; }
+.hint strong { color: #00e5a0; }
+.error-message { margin-top: 20px; padding: 15px; color: #ff7777; background: #291414; border: 1px solid #ff5555; }
+.success-message { margin-top: 20px; padding: 20px; border: 1px solid #00e5a0; color: #00e5a0; background: #10231d; }
+.flag-panel { margin-top: 30px; padding: 20px; border: 1px dashed #00e5a0; }
+.flag-panel > p { color: #00e5a0; font-family: monospace; font-size: 17px; }
+@media (max-width: 600px) { .challenge { margin: 20px 10px; padding: 15px; } }
+</style>
+
+{% endblock %}
