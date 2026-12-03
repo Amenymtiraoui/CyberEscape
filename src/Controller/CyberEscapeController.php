@@ -9,38 +9,39 @@ use Symfony\Component\Routing\Attribute\Route;
 final class CyberEscapeController extends AbstractController
 {
     // LEVEL 01 - CRYPTOGRAPHY
-    #[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
+     #[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
     public function index(Request $request): Response
     {
         $session = $request->getSession();
 
-        $success = false;
-        $error = null;
-
         if ($request->isMethod('POST')) {
 
-            $answer = strtoupper(trim(
-                $request->request->get('answer', '')
-            ));
-
+            $answer = strtoupper(trim($request->request->get('answer', '')));
             $token = $request->request->get('_token', '');
 
             if (!$this->isCsrfTokenValid('level1', $token)) {
-                $error = 'Invalid security token.';
+                $this->addFlash('level1_error', 'Invalid security token.');
 
             } elseif ($answer === 'SECRET CODE') {
                 $session->set('level1_completed', true);
-                $success = true;
+                $this->addFlash('level1_success', 'ok');
 
             } else {
-                $error = 'Incorrect answer. Try again!';
+                $this->addFlash('level1_error', 'Incorrect answer. Try again!');
             }
+
+            // Redirection : F5 ne renvoie plus le formulaire
+            return $this->redirectToRoute('app_cyber_escape');
         }
+
+        // Les messages flash ne s'affichent qu'une seule fois
+        $success = !empty($session->getFlashBag()->get('level1_success'));
+        $error = $session->getFlashBag()->get('level1_error')[0] ?? null;
 
         return $this->render('cyber_escape/index.html.twig', [
             'success' => $success,
             'error' => $error,
-            'level1_completed' => $session->get('level1_completed', false),
+            'level1_completed' => $success,
         ]);
     }
 
