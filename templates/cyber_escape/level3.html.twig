@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cyber Escape | Level 03{% endblock %}
+
+{% block body %}
+<div class="re-page">
+    <div class="re-box">
+        <div class="label">CLASSIFIED MISSION // 003</div>
+        <h1>THE HIDDEN <span>ALGORITHM</span></h1>
+        <p>A locked program protects the museum vault. Analyze its code and recover the password.</p>
+
+        <pre>function check(password) {
+    const secret = [53, 51, 74, 82, 66, 84, 82, 74];
+
+    const result = password
+        .split('')
+        .map(c => c.charCodeAt(0) ^ 7)
+        .reverse();
+
+    return result.join() === secret.join();
+}</pre>
+
+        <p class="hint"><strong>HINT:</strong> XOR is reversible: (x ^ 7) ^ 7 = x. Do not forget the order.</p>
+
+        {% if success %}
+            <div class="ok">ACCESS GRANTED ✓ Level 03 completed.</div>
+        {% else %}
+            <form method="POST" action="{{ path('app_cyber_escape_level3') }}" data-turbo="false">
+                <input type="hidden" name="_token" value="{{ csrf_token('level3') }}">
+                <input type="text" name="answer" placeholder="Enter password..." autocomplete="off" required>
+                <button type="submit">UNLOCK VAULT →</button>
+            </form>
+        {% endif %}
+
+        {% if error %}
+            <div class="ko">{{ error }}</div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.re-page { background: #080d12; color: #e5edf5; min-height: 100vh; padding: 40px 15px; font-family: Arial, sans-serif; }
+.re-box { max-width: 800px; margin: auto; }
+.label, h1 span, .hint strong { color: #00e5a0; }
+pre { background: #050a0d; color: #00e5a0; border: 1px solid #245044; padding: 20px; overflow-x: auto; }
+form { display: flex; flex-direction: column; gap: 14px; }
+input { padding: 15px; background: #0d151c; color: white; border: 1px solid #245044; }
+button { padding: 15px; background: #00e5a0; border: none; font-weight: bold; cursor: pointer; }
+.hint { background: #14201e; padding: 15px; }
+.ok, .ko { margin-top: 20px; padding: 15px; border: 1px solid; }
+.ok { color: #00e5a0; background: #10231d; }
+.ko { color: #ff7777; background: #291414; }
+</style>
+{% endblock %}

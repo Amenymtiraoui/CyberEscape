@@ -9,32 +9,27 @@ use Symfony\Component\Routing\Attribute\Route;
 final class CyberEscapeController extends AbstractController
 {
     // LEVEL 01 - CRYPTOGRAPHY
-     #[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
+    #[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
     public function index(Request $request): Response
     {
         $session = $request->getSession();
 
         if ($request->isMethod('POST')) {
-
             $answer = strtoupper(trim($request->request->get('answer', '')));
             $token = $request->request->get('_token', '');
 
             if (!$this->isCsrfTokenValid('level1', $token)) {
                 $this->addFlash('level1_error', 'Invalid security token.');
-
             } elseif ($answer === 'SECRET CODE') {
                 $session->set('level1_completed', true);
                 $this->addFlash('level1_success', 'ok');
-
             } else {
                 $this->addFlash('level1_error', 'Incorrect answer. Try again!');
             }
 
-            // Redirection : F5 ne renvoie plus le formulaire
             return $this->redirectToRoute('app_cyber_escape');
         }
 
-        // Les messages flash ne s'affichent qu'une seule fois
         $success = !empty($session->getFlashBag()->get('level1_success'));
         $error = $session->getFlashBag()->get('level1_error')[0] ?? null;
 
@@ -67,30 +62,24 @@ final class CyberEscapeController extends AbstractController
         $loginSuccess = $session->get('level2_login_success', false);
 
         if ($request->isMethod('POST')) {
-
             $action = $request->request->get('action', 'login');
+            $token = $request->request->get('_token', '');
 
             // LOGIN
             if ($action === 'login') {
-
-                $token = $request->request->get('_token', '');
-
                 $username = $request->request->get('username', '');
                 $password = $request->request->get('password', '');
 
                 if (!$this->isCsrfTokenValid('level2_login', $token)) {
-
                     $loginError = 'Invalid security token.';
-
                 } else {
-
                     $combinedInput = $username . ' ' . $password;
 
                     // Simulation pédagogique de SQL Injection
                     $patterns = [
                         "/('|%27)\\s*OR\\s*('?\\d+'?\\s*=\\s*'?\\d+'?|TRUE)/i",
                         "/\\bOR\\s+\\d+\\s*=\\s*\\d+/i",
-                        "/\\bOR\\s+TRUE\\b/i"
+                        "/\\bOR\\s+TRUE\\b/i",
                     ];
 
                     $sqliDetected = false;
@@ -103,13 +92,9 @@ final class CyberEscapeController extends AbstractController
                     }
 
                     if ($sqliDetected) {
-
                         $loginSuccess = true;
-
                         $session->set('level2_login_success', true);
-
                     } else {
-
                         $loginError = 'ACCESS DENIED: Invalid credentials.';
                     }
                 }
@@ -117,30 +102,24 @@ final class CyberEscapeController extends AbstractController
 
             // FLAG VALIDATION
             elseif ($action === 'validate_flag') {
-
-                $token = $request->request->get('_token', '');
-
-                $flag = trim(
-                    $request->request->get('flag', '')
-                );
+                $flag = trim($request->request->get('flag', ''));
 
                 if (!$this->isCsrfTokenValid('level2_flag', $token)) {
-
                     $flagError = 'Invalid security token.';
-
                 } elseif (!$loginSuccess) {
-
                     $flagError = 'Complete the login challenge first.';
-
                 } elseif (hash_equals('CYBER{SQLI_ACCESS_GRANTED}', $flag)) {
-
                     $session->set('level2_completed', true);
 
+                    return $this->redirectToRoute('app_cyber_escape_level3');
                 } else {
-
                     $flagError = 'Incorrect flag. Try again!';
                 }
             }
+        } else {
+            // Rechargement : on redemande username et password
+            $session->remove('level2_login_success');
+            $loginSuccess = false;
         }
 
         return $this->render('cyber_escape/level2.html.twig', [
@@ -148,6 +127,37 @@ final class CyberEscapeController extends AbstractController
             'login_success' => $loginSuccess,
             'flag_error' => $flagError,
             'level2_completed' => $session->get('level2_completed', false),
+        ]);
+    }
+
+    // LEVEL 03 - REVERSE ENGINEERING
+    #[Route('/cyber-escape/level3', name: 'app_cyber_escape_level3', methods: ['GET', 'POST'])]
+    public function level3(Request $request): Response
+    {
+        $session = $request->getSession();
+
+        if ($request->isMethod('POST')) {
+            $answer = strtoupper(trim($request->request->get('answer', '')));
+            $token = $request->request->get('_token', '');
+
+            if (!$this->isCsrfTokenValid('level3', $token)) {
+                $this->addFlash('level3_error', 'Invalid security token.');
+            } elseif (hash_equals('MUSEUM42', $answer)) {
+                $session->set('level3_completed', true);
+                $this->addFlash('level3_success', 'ok');
+            } else {
+                $this->addFlash('level3_error', 'Incorrect password. Try again!');
+            }
+
+            return $this->redirectToRoute('app_cyber_escape_level3');
+        }
+
+        $success = !empty($session->getFlashBag()->get('level3_success'));
+        $error = $session->getFlashBag()->get('level3_error')[0] ?? null;
+
+        return $this->render('cyber_escape/level3.html.twig', [
+            'success' => $success,
+            'error' => $error,
         ]);
     }
 }
