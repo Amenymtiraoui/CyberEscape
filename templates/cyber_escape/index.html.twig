@@ -1,3 +1,4 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Cyber Escape | The Lost Archive{% endblock %}
@@ -13,9 +14,7 @@
 
     <main class="hero">
 
-        <div class="mission-label">
-            CLASSIFIED MISSION // 001
-        </div>
+        <div class="mission-label">CLASSIFIED MISSION // 001</div>
 
         <h1>THE LOST <span>ARCHIVE</span></h1>
 
@@ -30,28 +29,316 @@
                 <small>DIFFICULTY</small>
                 <strong>INTERMEDIATE</strong>
             </div>
-
             <div>
                 <small>CHALLENGES</small>
                 <strong>03 LEVELS</strong>
             </div>
-
             <div>
                 <small>MISSION TYPE</small>
                 <strong>CYBER SECURITY</strong>
             </div>
         </div>
 
-        <a href="#" class="start-button">
+        <a href="#level1" class="start-button">
             START MISSION →
         </a>
 
         <p class="warning">
-            AUTHORIZED PERSONNEL ONLY // DIGITAL INVESTIGATION UNIT
+            AUTHORIZED PERSONNEL ONLY //
+            DIGITAL INVESTIGATION UNIT
         </p>
 
     </main>
 
+    <section id="level1" class="challenge">
+
+        <div class="mission-label">
+            LEVEL 01 // CRYPTOGRAPHY
+        </div>
+
+        <h2>THE ENCRYPTED MESSAGE</h2>
+
+        <p>
+            An intercepted communication was discovered
+            in the museum's compromised server.
+            Decode the message to recover the secret code.
+        </p>
+
+        <div class="terminal">
+
+            <div class="terminal-header">
+                <span>● ● ●</span>
+                <span>INTERCEPTED_MESSAGE.txt</span>
+            </div>
+
+            <div class="terminal-content">
+                <p>> SYSTEM: ENCRYPTED MESSAGE DETECTED</p>
+                <p>> ALGORITHM: CAESAR CIPHER</p>
+                <p>> SHIFT: 3</p>
+                <br>
+                <p class="encrypted">VHFUHW FRGH</p>
+                <br>
+                <p>> DECRYPT THE MESSAGE TO CONTINUE...</p>
+            </div>
+
+        </div>
+
+        {% if level1_completed %}
+
+            <div class="success-message">
+                <h3>ACCESS GRANTED ✓</h3>
+                <p>You successfully decoded the message!</p>
+                <p>Level 01 completed.</p>
+            </div>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{{ path('app_cyber_escape') }}"
+                  class="answer-form">
+
+                <label for="answer">
+                    ENTER THE DECRYPTED MESSAGE
+                </label>
+
+                <input
+                    type="text"
+                    id="answer"
+                    name="answer"
+                    placeholder="Your answer..."
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('level1') }}"
+                >
+
+                <button type="submit">
+                    VERIFY ANSWER →
+                </button>
+
+            </form>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+        {% endif %}
+
+        <div class="hint">
+            <strong>HINT:</strong>
+            Each letter was shifted three positions forward.
+            To decrypt, move three positions backward.
+        </div>
+
+    </section>
+
 </div>
+
+<style>
+.cyber-container {
+    background: #080d12;
+    color: #e5edf5;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    border-bottom: 1px solid #1c3435;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span, .hero h1 span {
+    color: #00e5a0;
+}
+
+.nav-status span {
+    color: #00e5a0;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.mission-label {
+    color: #00e5a0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #a4b1bd;
+    line-height: 1.8;
+}
+
+.mission-info {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin: 45px 0;
+    flex-wrap: wrap;
+}
+
+.mission-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mission-info small {
+    color: #75838d;
+}
+
+.start-button, .answer-form button {
+    display: inline-block;
+    background: #00e5a0;
+    color: #06100d;
+    padding: 15px 30px;
+    text-decoration: none;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.warning {
+    color: #687782;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+.challenge {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border: 1px solid #1c3435;
+    background: #0d151c;
+    border-radius: 10px;
+}
+
+.challenge h2 {
+    color: #00e5a0;
+    letter-spacing: 2px;
+}
+
+.challenge > p {
+    color: #a4b1bd;
+    line-height: 1.7;
+}
+
+.terminal {
+    background: #050a0d;
+    border: 1px solid #245044;
+    margin: 30px 0;
+}
+
+.terminal-header {
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #245044;
+    color: #00e5a0;
+    font-size: 12px;
+}
+
+.terminal-content {
+    padding: 20px;
+    color: #00e5a0;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.encrypted {
+    text-align: center;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.answer-form label {
+    color: #00e5a0;
+    font-size: 12px;
+}
+
+.answer-form input {
+    padding: 15px;
+    background: #080d12;
+    color: white;
+    border: 1px solid #245044;
+    outline: none;
+}
+
+.answer-form input:focus {
+    border-color: #00e5a0;
+}
+
+.answer-form button {
+    width: fit-content;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 15px;
+    color: #ff7777;
+    background: #291414;
+}
+
+.success-message {
+    padding: 20px;
+    border: 1px solid #00e5a0;
+    color: #00e5a0;
+    background: #10231d;
+}
+
+.hint {
+    margin-top: 25px;
+    padding: 15px;
+    background: #14201e;
+    color: #a4b1bd;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.hint strong {
+    color: #00e5a0;
+}
+
+@media (max-width: 600px) {
+    .mission-info {
+        gap: 25px;
+    }
+
+    .challenge {
+        margin: 20px 12px;
+    }
+}
+</style>
 
 {% endblock %}
