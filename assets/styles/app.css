@@ -1,3 +1,115 @@
 body {
-    background-color: skyblue;
+    margin: 0;
+    background: #070b12;
+    color: #e8f1f8;
+    font-family: Arial, sans-serif;
+}
+
+.cyber-container {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center, #10202c 0%, #070b12 65%);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 8%;
+    border-bottom: 1px solid #1c3540;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #00e5a0;
+}
+
+.nav-status {
+    color: #9aabb8;
+    font-size: 12px;
+}
+
+.nav-status span {
+    color: #00e5a0;
+}
+
+.hero {
+    max-width: 850px;
+    margin: 120px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.mission-label {
+    color: #00e5a0;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    margin: 25px 0;
+    letter-spacing: 4px;
+}
+
+.hero h1 span {
+    color: #00e5a0;
+}
+
+.subtitle {
+    color: #a5b5c1;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.mission-info {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 55px 0;
+    flex-wrap: wrap;
+}
+
+.mission-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mission-info small {
+    color: #718493;
+    font-size: 10px;
+}
+
+.mission-info strong {
+    color: #00e5a0;
+    font-size: 13px;
+}
+
+.start-button {
+    display: inline-block;
+    padding: 18px 45px;
+    background: #00e5a0;
+    color: #07110f;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.start-button:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+.warning {
+    margin-top: 45px;
+    color: #607482;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
