@@ -13,4 +13,10 @@ final class CyberEscapeController extends AbstractController
     {
         return $this->render('cyber_escape/index.html.twig');
     }
+
+    #[Route('/cyber-escape/briefing', name: 'app_cyber_escape_briefing')]
+    public function briefing(): Response
+    {
+        return $this->render('cyber_escape/briefing.html.twig');
+    }
 }
