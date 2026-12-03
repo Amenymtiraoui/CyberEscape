@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mission Board | CyberEscape{% endblock %}
+
+{% block body %}
+<div class="enigmes-page">
+    <header class="enigmes-header">
+        <a href="{{ path('app_cyber_escape') }}" class="enigmes-logo">
+            CYBER<span>ESCAPE</span>
+        </a>
+        <span class="enigmes-header-label">MUSEUM ARCHIVE // 2046</span>
+    </header>
+
+    <main class="enigmes-main">
+        <div class="enigmes-eyebrow">MISSION CONTROL — ACCESS GRANTED</div>
+
+        <h1>THE INVESTIGATION BOARD</h1>
+
+        <p class="enigmes-intro">
+            Three security challenges stand between you and the recovery
+            of humanity's digital memory. Complete each investigation
+            to restore the museum archive.
+        </p>
+
+        <div class="enigmes-progress">
+            <div class="enigmes-progress-info">
+                <span>MISSION PROGRESS</span>
+                <span>0 / 3 CHALLENGES COMPLETED</span>
+            </div>
+            <div class="enigmes-progress-track">
+                <div class="enigmes-progress-fill"></div>
+            </div>
+        </div>
+
+        <section class="enigmes-grid">
+
+            <article class="enigme-card enigme-crypto">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">01</span>
+                    <span class="enigme-status status-pending">INTEGRATION PENDING</span>
+                </div>
+
+                <div class="enigme-icon">⌘</div>
+                <div class="enigme-category">CRYPTOGRAPHY</div>
+                <h2>The Encrypted Archive</h2>
+
+                <p>
+                    A protected message was discovered in the museum's
+                    database. Decode it to reveal the first clue.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: INTERMEDIATE</span>
+                    <span>01 / 03</span>
+                </div>
+            </article>
+
+            <article class="enigme-card enigme-forensics">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">02</span>
+                    <span class="enigme-status status-available">AVAILABLE FOR TESTING</span>
+                </div>
+
+                <div class="enigme-icon">⌕</div>
+                <div class="enigme-category">DIGITAL FORENSICS</div>
+                <h2>Traces of an Intrusion</h2>
+
+                <p>
+                    Analyze suspicious server logs, identify the compromised
+                    account, and recover the archive's secret key.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: INTERMEDIATE</span>
+                    <span>02 / 03</span>
+                </div>
+
+                <a href="{{ path('app_cyber_escape_forensics') }}"
+                   class="enigme-action">
+                    START INVESTIGATION <span>→</span>
+                </a>
+            </article>
+
+            <article class="enigme-card enigme-web">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">03</span>
+                    <span class="enigme-status status-locked">COMING SOON</span>
+                </div>
+
+                <div class="enigme-icon">⌘</div>
+                <div class="enigme-category">WEB SECURITY</div>
+                <h2>The Vulnerable Gateway</h2>
+
+                <p>
+                    Investigate a suspicious web application and discover
+                    the vulnerability threatening the museum's systems.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: ADVANCED</span>
+                    <span>03 / 03</span>
+                </div>
+            </article>
+
+        </section>
+
+        <a href="{{ path('app_cyber_escape_briefing') }}"
+           class="enigmes-back">
+            ← BACK TO MISSION BRIEFING
+        </a>
+    </main>
+</div>
+{% endblock %}

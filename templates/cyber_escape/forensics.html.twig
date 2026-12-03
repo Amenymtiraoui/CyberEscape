@@ -1,0 +1,260 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Digital Forensics | CyberEscape{% endblock %}
+
+{% block body %}
+
+<div class="cyber-container forensic-page">
+
+    <nav class="navbar">
+        <div class="logo">CYBER<span>ESCAPE</span></div>
+        <div class="nav-status">
+            FORENSIC SYSTEM: <span>ACTIVE</span>
+        </div>
+    </nav>
+
+    <main class="forensic-main">
+
+        <header class="forensic-header">
+            <div class="forensic-label">
+                DIGITAL FORENSICS UNIT // CASE 002
+            </div>
+
+            <h1>THE <span>SUSPICIOUS BACKUP</span></h1>
+
+            <p>
+                A suspicious access has been detected in the museum archive.
+                Analyze the recovered evidence and identify the intrusion.
+            </p>
+        </header>
+
+        <section class="forensic-status">
+            <div>
+                <small>CASE STATUS</small>
+                <strong>
+                    {{ stage > 3 ? 'INVESTIGATION COMPLETE' : 'UNDER INVESTIGATION' }}
+                </strong>
+            </div>
+
+            <div>
+                <small>COMPLETED STAGES</small>
+                <strong>{{ min(stage - 1, 3) }} / 3</strong>
+            </div>
+
+            <div>
+                <small>ARCHIVE</small>
+                <strong>COMPROMISED</strong>
+            </div>
+        </section>
+
+        <section class="forensic-progress">
+            {% for i in 1..3 %}
+                <div class="progress-step
+                    {{ stage > i ? 'completed' : (stage == i ? 'active' : '') }}">
+                    <span>0{{ i }}</span>
+                    <small>
+                        {{ i == 1 ? 'TRACE' : (i == 2 ? 'IDENTIFY' : 'RECOVER') }}
+                    </small>
+                </div>
+            {% endfor %}
+        </section>
+
+        {% for message in app.flashes('success') %}
+            <div class="forensic-message success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="forensic-message error-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% if stage == 1 %}
+
+            <section class="investigation-card">
+
+                <div class="evidence-heading">
+                    <span>01 / EVIDENCE ANALYSIS</span>
+                    <span class="evidence-type">SERVER ACCESS LOG</span>
+                </div>
+
+                <h2>Trace the intrusion</h2>
+
+                <p>
+                    The museum server recorded several access attempts.
+                    One external IP address successfully accessed the system
+                    after a failed login attempt.
+                </p>
+
+                <div class="terminal-window">
+                    <div class="terminal-top">
+                        <span>server_access.log</span>
+                        <span>RECOVERED FILE</span>
+                    </div>
+
+                    <pre><span>[20:14:02]</span> 192.168.1.10 - Successful login
+<span>[20:14:15]</span> 192.168.1.15 - Successful login
+<span class="log-warning">[20:15:01] 45.83.21.90 - Failed login</span>
+<span class="log-danger">[20:15:08] 45.83.21.90 - Successful login</span>
+<span>[20:16:30]</span> 192.168.1.10 - File accessed</pre>
+                </div>
+
+                <div class="question-box">
+                    <label>INVESTIGATION QUESTION 01</label>
+                    <h3>Which IP address is suspicious?</h3>
+
+                    <form method="post">
+                        <input
+                            type="text"
+                            name="answer"
+                            placeholder="Enter the suspicious IP address..."
+                            required
+                        >
+                        <button type="submit">SUBMIT EVIDENCE →</button>
+                    </form>
+                </div>
+
+            </section>
+
+        {% elseif stage == 2 %}
+
+            <section class="investigation-card">
+
+                <div class="evidence-heading">
+                    <span>02 / EVIDENCE ANALYSIS</span>
+                    <span class="evidence-type">AUTHENTICATION LOG</span>
+                </div>
+
+                <h2>Identify the compromised account</h2>
+
+                <p>
+                    Further analysis reveals which account was used
+                    during the suspicious connection.
+                </p>
+
+                <div class="terminal-window">
+                    <div class="terminal-top">
+                        <span>authentication.log</span>
+                        <span>RECOVERED FILE</span>
+                    </div>
+
+                    <pre>[20:15:01] LOGIN FAILED
+  Source: 45.83.21.90
+  Account: unknown
+
+<span class="log-danger">[20:15:08] LOGIN SUCCESSFUL</span>
+  Source: 45.83.21.90
+  Account: <span class="log-warning">svc_archive</span>
+  Authentication: password
+
+[20:16:30] FILE ACCESS
+  Account: svc_archive
+  Resource: /museum/archive/</pre>
+                </div>
+
+                <div class="question-box">
+                    <label>INVESTIGATION QUESTION 02</label>
+                    <h3>Which account was compromised?</h3>
+
+                    <form method="post">
+                        <input
+                            type="text"
+                            name="answer"
+                            placeholder="Enter the account name..."
+                            required
+                        >
+                        <button type="submit">SUBMIT EVIDENCE →</button>
+                    </form>
+                </div>
+
+            </section>
+
+        {% elseif stage == 3 %}
+
+            <section class="investigation-card">
+
+                <div class="evidence-heading">
+                    <span>03 / EVIDENCE ANALYSIS</span>
+                    <span class="evidence-type">RECOVERED DATA</span>
+                </div>
+
+                <h2>Recover the archive key</h2>
+
+                <p>
+                    The compromised account accessed a backup file.
+                    The recovery key was stored in hexadecimal format.
+                    Decode the following bytes to recover the key.
+                </p>
+
+                <div class="terminal-window">
+                    <div class="terminal-top">
+                        <span>recovery_fragment.hex</span>
+                        <span>HEX DATA</span>
+                    </div>
+
+                    <pre>41 52 43 48 49 56 45 2D 32 30 34 36</pre>
+
+                    <p class="terminal-hint">
+                        HINT: Each pair of hexadecimal digits represents
+                        one ASCII character.
+                    </p>
+                </div>
+
+                <div class="question-box">
+                    <label>INVESTIGATION QUESTION 03</label>
+                    <h3>What is the recovered archive key?</h3>
+
+                    <form method="post">
+                        <input
+                            type="text"
+                            name="answer"
+                            placeholder="Enter the decoded key..."
+                            required
+                        >
+                        <button type="submit">RECOVER ARCHIVE →</button>
+                    </form>
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <section class="investigation-card completion-card">
+                <div class="completion-icon">✓</div>
+
+                <div class="forensic-label">CASE 002 // CLOSED</div>
+
+                <h2>ARCHIVE <span>RECOVERED.</span></h2>
+
+                <p>
+                    You identified the suspicious IP, discovered the
+                    compromised account and decoded the recovery key.
+                    The forensic investigation is complete.
+                </p>
+
+                <div class="recovered-key">
+                    <small>RECOVERED ARCHIVE KEY</small>
+                    <strong>ARCHIVE-2046</strong>
+                </div>
+
+                <p class="completion-note">
+                    The evidence has been secured.
+                    The museum's digital preservation team can now
+                    continue the restoration process.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+        <footer class="forensic-footer">
+            DIGITAL PRESERVATION UNIT // FORENSIC REPORT 002
+        </footer>
+
+    </main>
+</div>
+
+{% endblock %}
+

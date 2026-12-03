@@ -454,3 +454,892 @@ body {
         font-size: 9px;
     }
 }
+
+
+/* =====================================
+   DIGITAL FORENSICS CHALLENGE
+===================================== */
+
+.forensic-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 10%, #102a2b 0%, #070b12 65%);
+}
+
+.forensic-main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.forensic-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.forensic-label {
+    color: #00e5a0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.forensic-header h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.forensic-header h1 span,
+.investigation-card h2 span {
+    color: #00e5a0;
+}
+
+.forensic-header p {
+    color: #9aabb8;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+.forensic-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.forensic-status div {
+    background: #0d1720;
+    border: 1px solid #1c3540;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.forensic-status small {
+    color: #718493;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.forensic-status strong {
+    color: #00e5a0;
+    font-size: 12px;
+}
+
+.forensic-progress {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #0d1720;
+    border: 1px solid #1c3540;
+    color: #718493;
+}
+
+.progress-step span {
+    font-weight: bold;
+}
+
+.progress-step small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.progress-step.active {
+    border-color: #00e5a0;
+    color: #00e5a0;
+}
+
+.progress-step.completed {
+    background: #102b25;
+    border-color: #00a875;
+    color: #00e5a0;
+}
+
+.investigation-card {
+    background: rgba(10, 19, 28, 0.95);
+    border: 1px solid #1c3540;
+    padding: 35px;
+}
+
+.evidence-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #00e5a0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.evidence-type {
+    color: #718493;
+}
+
+.investigation-card h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.investigation-card > p {
+    color: #9aabb8;
+    line-height: 1.8;
+}
+
+.terminal-window {
+    margin: 30px 0;
+    background: #05090e;
+    border: 1px solid #243b45;
+    overflow: hidden;
+}
+
+.terminal-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: #111d27;
+    border-bottom: 1px solid #243b45;
+    color: #00e5a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.terminal-window pre {
+    padding: 22px;
+    margin: 0;
+    color: #b8c9d1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.log-warning {
+    color: #ffc857;
+}
+
+.log-danger {
+    color: #ff6868;
+}
+
+.terminal-hint {
+    padding: 0 22px 18px;
+    color: #718493;
+    font-size: 12px;
+}
+
+.question-box {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #1c3540;
+}
+
+.question-box label {
+    color: #00e5a0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.question-box h3 {
+    margin: 15px 0 20px;
+    font-size: 19px;
+}
+
+.question-box form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.question-box input {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px;
+    background: #05090e;
+    border: 1px solid #29434e;
+    color: #e8f1f8;
+    outline: none;
+}
+
+.question-box input:focus {
+    border-color: #00e5a0;
+}
+
+.question-box button {
+    padding: 16px 22px;
+    background: #00e5a0;
+    border: none;
+    color: #07110f;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.question-box button:hover {
+    background: white;
+}
+
+.forensic-message {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.success-message {
+    background: #102b25;
+    border: 1px solid #00a875;
+    color: #00e5a0;
+}
+
+.error-message {
+    background: #30191b;
+    border: 1px solid #a83e43;
+    color: #ff8585;
+}
+
+.completion-card {
+    text-align: center;
+    padding: 55px 30px;
+}
+
+.completion-icon {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #00e5a0;
+    color: #00e5a0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 25px;
+}
+
+.recovered-key {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #05090e;
+    border: 1px solid #00e5a0;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 400px;
+}
+
+.recovered-key small {
+    color: #718493;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.recovered-key strong {
+    color: #00e5a0;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.completion-note {
+    color: #9aabb8;
+    line-height: 1.8;
+}
+
+.forensic-footer {
+    text-align: center;
+    color: #607482;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+@media (max-width: 650px) {
+    .forensic-status {
+        grid-template-columns: 1fr;
+    }
+
+    .forensic-progress {
+        flex-direction: column;
+    }
+
+    .investigation-card {
+        padding: 22px 16px;
+    }
+
+    .question-box form {
+        flex-direction: column;
+    }
+
+    .question-box button {
+        width: 100%;
+    }
+}
+
+
+
+/* =====================================
+   DIGITAL FORENSICS CHALLENGE
+===================================== */
+
+.forensic-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 10%, #102a2b 0%, #070b12 65%);
+}
+
+.forensic-main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.forensic-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.forensic-label {
+    color: #00e5a0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.forensic-header h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.forensic-header h1 span,
+.investigation-card h2 span {
+    color: #00e5a0;
+}
+
+.forensic-header p {
+    color: #9aabb8;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+.forensic-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.forensic-status div {
+    background: #0d1720;
+    border: 1px solid #1c3540;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.forensic-status small {
+    color: #718493;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.forensic-status strong {
+    color: #00e5a0;
+    font-size: 12px;
+}
+
+.forensic-progress {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #0d1720;
+    border: 1px solid #1c3540;
+    color: #718493;
+}
+
+.progress-step span {
+    font-weight: bold;
+}
+
+.progress-step small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.progress-step.active {
+    border-color: #00e5a0;
+    color: #00e5a0;
+}
+
+.progress-step.completed {
+    background: #102b25;
+    border-color: #00a875;
+    color: #00e5a0;
+}
+
+.investigation-card {
+    background: rgba(10, 19, 28, 0.95);
+    border: 1px solid #1c3540;
+    padding: 35px;
+}
+
+.evidence-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #00e5a0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.evidence-type {
+    color: #718493;
+}
+
+.investigation-card h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.investigation-card > p {
+    color: #9aabb8;
+    line-height: 1.8;
+}
+
+.terminal-window {
+    margin: 30px 0;
+    background: #05090e;
+    border: 1px solid #243b45;
+    overflow: hidden;
+}
+
+.terminal-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 18px;
+    background: #111d27;
+    border-bottom: 1px solid #243b45;
+    color: #00e5a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.terminal-window pre {
+    padding: 22px;
+    margin: 0;
+    color: #b8c9d1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.log-warning {
+    color: #ffc857;
+}
+
+.log-danger {
+    color: #ff6868;
+}
+
+.terminal-hint {
+    padding: 0 22px 18px;
+    color: #718493;
+    font-size: 12px;
+}
+
+.question-box {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #1c3540;
+}
+
+.question-box label {
+    color: #00e5a0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.question-box h3 {
+    margin: 15px 0 20px;
+    font-size: 19px;
+}
+
+.question-box form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.question-box input {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px;
+    background: #05090e;
+    border: 1px solid #29434e;
+    color: #e8f1f8;
+    outline: none;
+}
+
+.question-box input:focus {
+    border-color: #00e5a0;
+}
+
+.question-box button {
+    padding: 16px 22px;
+    background: #00e5a0;
+    border: none;
+    color: #07110f;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.question-box button:hover {
+    background: white;
+}
+
+.forensic-message {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.success-message {
+    background: #102b25;
+    border: 1px solid #00a875;
+    color: #00e5a0;
+}
+
+.error-message {
+    background: #30191b;
+    border: 1px solid #a83e43;
+    color: #ff8585;
+}
+
+.completion-card {
+    text-align: center;
+    padding: 55px 30px;
+}
+
+.completion-icon {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #00e5a0;
+    color: #00e5a0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 25px;
+}
+
+.recovered-key {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #05090e;
+    border: 1px solid #00e5a0;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 400px;
+}
+
+.recovered-key small {
+    color: #718493;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.recovered-key strong {
+    color: #00e5a0;
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.completion-note {
+    color: #9aabb8;
+    line-height: 1.8;
+}
+
+.forensic-footer {
+    text-align: center;
+    color: #607482;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+@media (max-width: 650px) {
+    .forensic-status {
+        grid-template-columns: 1fr;
+    }
+
+    .forensic-progress {
+        flex-direction: column;
+    }
+
+    .investigation-card {
+        padding: 22px 16px;
+    }
+
+    .question-box form {
+        flex-direction: column;
+    }
+
+    .question-box button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   MISSION BOARD — ENIGMES PAGE
+========================================= */
+
+.enigmes-page {
+    min-height: 100vh;
+    padding: 30px 7%;
+    color: #e8f1f8;
+    background:
+        radial-gradient(circle at 50% 20%, #102b2b 0%, #070b12 65%);
+}
+
+.enigmes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 229, 160, 0.2);
+    padding-bottom: 20px;
+}
+
+.enigmes-logo {
+    color: #e8f1f8;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.enigmes-logo span {
+    color: #00e5a0;
+}
+
+.enigmes-header-label,
+.enigmes-eyebrow {
+    color: #00e5a0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.enigmes-main {
+    max-width: 1150px;
+    margin: 75px auto 40px;
+}
+
+.enigmes-main h1 {
+    margin: 15px 0;
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 2px;
+}
+
+.enigmes-intro {
+    max-width: 650px;
+    color: #9eacb8;
+    line-height: 1.8;
+}
+
+.enigmes-progress {
+    margin: 45px 0;
+}
+
+.enigmes-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    color: #aab8c4;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.enigmes-progress-track {
+    height: 5px;
+    overflow: hidden;
+    background: #1b2932;
+    border-radius: 10px;
+}
+
+.enigmes-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #00e5a0;
+}
+
+.enigmes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.enigme-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    padding: 25px;
+    border: 1px solid rgba(0, 229, 160, 0.2);
+    border-radius: 12px;
+    background: rgba(13, 24, 32, 0.88);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.enigme-card:hover {
+    transform: translateY(-5px);
+    border-color: #00e5a0;
+}
+
+.enigme-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.enigme-number {
+    color: #00e5a0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.enigme-status {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+.status-pending {
+    color: #e9bd62;
+}
+
+.status-available {
+    color: #00e5a0;
+}
+
+.status-locked {
+    color: #87939d;
+}
+
+.enigme-icon {
+    margin: 35px 0 15px;
+    color: #00e5a0;
+    font-size: 35px;
+}
+
+.enigme-category {
+    color: #00e5a0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.enigme-card h2 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.enigme-card p {
+    color: #9eacb8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.enigme-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 25px;
+    color: #71818d;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.enigme-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 13px 15px;
+    border: 1px solid #00e5a0;
+    border-radius: 5px;
+    color: #00e5a0;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.enigme-action:hover {
+    color: #07110f;
+    background: #00e5a0;
+}
+
+.enigmes-back {
+    display: inline-block;
+    margin-top: 40px;
+    color: #9eacb8;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.enigmes-back:hover {
+    color: #00e5a0;
+}
+
+@media (max-width: 850px) {
+    .enigmes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .enigmes-main {
+        margin-top: 45px;
+    }
+}
+
+@media (max-width: 500px) {
+    .enigmes-page {
+        padding: 20px 5%;
+    }
+
+    .enigmes-header-label {
+        font-size: 8px;
+    }
+
+    .enigmes-progress-info {
+        flex-direction: column;
+    }
+}
