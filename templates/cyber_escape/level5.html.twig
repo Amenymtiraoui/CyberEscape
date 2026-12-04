@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cyber Escape | Level 05{% endblock %}
+
+{% block body %}
+<div style="background:#080d12;color:#e5edf5;min-height:100vh;padding:40px 15px;font-family:Arial">
+<div style="max-width:800px;margin:auto">
+
+    <p style="color:#00e5a0">CLASSIFIED MISSION // 005</p>
+    <h1>THE SILENT <span style="color:#00e5a0">SNIFFER</span></h1>
+    <p>An intruder logged into the museum server. Analyze the capture: find the intruder's IP and the stolen password.</p>
+
+    <pre style="background:#050a0d;color:#00e5a0;padding:20px;overflow-x:auto">No  SOURCE        DESTINATION   PROTO  INFO
+1   192.168.1.10  192.168.1.5   HTTPS  Application Data (encrypted)
+2   10.0.0.66     192.168.1.5   TCP    SYN -> port 21
+3   192.168.1.5   10.0.0.66     TCP    SYN, ACK
+4   10.0.0.66     192.168.1.5   TCP    ACK
+5   10.0.0.66     192.168.1.5   FTP    USER curator
+6   192.168.1.12  192.168.1.1   DNS    Query museum.local
+7   10.0.0.66     192.168.1.5   FTP    PASS N3T_Sh13ld
+8   192.168.1.5   10.0.0.66     FTP    230 Login successful</pre>
+
+    <p style="background:#14201e;padding:15px">HINT: which protocol sends credentials in clear text?</p>
+
+    {% if success %}
+        <h3 style="color:#00e5a0">ACCESS GRANTED ✓ Level 05 completed.</h3>
+    {% else %}
+        <form method="POST" action="{{ path('app_cyber_escape_level5') }}" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('level5') }}">
+            <input type="text" name="ip" placeholder="Intruder IP..." autocomplete="off" required style="padding:12px">
+            <input type="text" name="password" placeholder="Stolen password..." autocomplete="off" required style="padding:12px">
+            <button type="submit" style="padding:12px;background:#00e5a0;border:0">REPORT INTRUSION →</button>
+        </form>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:#ff7777">{{ error }}</p>
+    {% endif %}
+
+</div>
+</div>
+{% endblock %}

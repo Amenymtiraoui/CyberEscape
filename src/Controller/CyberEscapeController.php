@@ -196,4 +196,36 @@ final class CyberEscapeController extends AbstractController
             'error' => $session->getFlashBag()->get('level4_error')[0] ?? null,
         ]);
     }
+     // LEVEL 05 - NETWORK SECURITY
+    #[Route('/cyber-escape/level5', name: 'app_cyber_escape_level5', methods: ['GET', 'POST'])]
+    public function level5(Request $request): Response
+    {
+        $session = $request->getSession();
+
+        if (!$session->get('level4_completed', false)) {
+            return $this->redirectToRoute('app_cyber_escape_level4');
+        }
+
+        if ($request->isMethod('POST')) {
+            $ip = trim($request->request->get('ip', ''));
+            $password = trim($request->request->get('password', ''));
+            $token = $request->request->get('_token', '');
+
+            if (!$this->isCsrfTokenValid('level5', $token)) {
+                $this->addFlash('level5_error', 'Invalid security token.');
+            } elseif ($ip === '10.0.0.66' && hash_equals('N3T_Sh13ld', $password)) {
+                $session->set('level5_completed', true);
+                $this->addFlash('level5_success', 'ok');
+            } else {
+                $this->addFlash('level5_error', 'Wrong report. Analyze the capture again!');
+            }
+
+            return $this->redirectToRoute('app_cyber_escape_level5');
+        }
+
+        return $this->render('cyber_escape/level5.html.twig', [
+            'success' => !empty($session->getFlashBag()->get('level5_success')),
+            'error' => $session->getFlashBag()->get('level5_error')[0] ?? null,
+        ]);
+    }
 }
