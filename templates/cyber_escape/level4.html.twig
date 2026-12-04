@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cyber Escape | Level 04{% endblock %}
+
+{% block body %}
+<div style="background:#080d12;color:#e5edf5;min-height:100vh;padding:40px 15px;font-family:Arial">
+<div style="max-width:800px;margin:auto">
+
+    <p style="color:#00e5a0">CLASSIFIED MISSION // 004</p>
+    <h1>THE OVERFLOWING <span style="color:#00e5a0">VAULT</span></h1>
+    <p>PWN challenge: the vault program does not check the length of your input. Become ADMIN.</p>
+
+    <pre style="background:#050a0d;color:#00e5a0;padding:20px;overflow-x:auto">struct vault {
+    char name[16];   // buffer: 16 bytes
+    char role[6];    // default: "GUEST"
+};
+
+struct vault v = { "", "GUEST" };
+gets(v.name);        // no length check!
+
+if (strcmp(v.role, "ADMIN") == 0) open_vault();</pre>
+
+    <p style="background:#14201e;padding:15px">HINT: what is stored right after the 16th byte of name?</p>
+
+    {% if success %}
+        <h3 style="color:#00e5a0">ACCESS GRANTED ✓ Level 04 completed.</h3>
+    {% else %}
+        <form method="POST" action="{{ path('app_cyber_escape_level4') }}" data-turbo="false">
+            <input type="hidden" name="_token" value="{{ csrf_token('level4') }}">
+            <input type="text" name="payload" maxlength="64" placeholder="Enter your name..." autocomplete="off" required style="padding:12px;width:70%">
+            <button type="submit" style="padding:12px;background:#00e5a0;border:0">SEND PAYLOAD →</button>
+        </form>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:#ff7777">{{ error }}</p>
+    {% endif %}
+
+</div>
+</div>
+{% endblock %}

@@ -160,4 +160,40 @@ final class CyberEscapeController extends AbstractController
             'error' => $error,
         ]);
     }
+     // LEVEL 04 - PWN (BUFFER OVERFLOW)
+    #[Route('/cyber-escape/level4', name: 'app_cyber_escape_level4', methods: ['GET', 'POST'])]
+    public function level4(Request $request): Response
+    {
+        $session = $request->getSession();
+
+        if (!$session->get('level3_completed', false)) {
+            return $this->redirectToRoute('app_cyber_escape_level3');
+        }
+
+        if ($request->isMethod('POST')) {
+            $payload = $request->request->get('payload', '');
+            $token = $request->request->get('_token', '');
+
+            // Simulation : les octets après le 16e écrasent "role"
+            $role = strlen($payload) > 16 ? substr($payload, 16) : 'GUEST';
+
+            if (!$this->isCsrfTokenValid('level4', $token)) {
+                $this->addFlash('level4_error', 'Invalid security token.');
+            } elseif ($role === 'ADMIN') {
+                $session->set('level4_completed', true);
+                $this->addFlash('level4_success', 'ok');
+            } elseif (strlen($payload) > 16) {
+                $this->addFlash('level4_error', 'Overflow detected! role = ' . $role);
+            } else {
+                $this->addFlash('level4_error', 'ACCESS DENIED: role = GUEST');
+            }
+
+            return $this->redirectToRoute('app_cyber_escape_level4');
+        }
+
+        return $this->render('cyber_escape/level4.html.twig', [
+            'success' => !empty($session->getFlashBag()->get('level4_success')),
+            'error' => $session->getFlashBag()->get('level4_error')[0] ?? null,
+        ]);
+    }
 }
